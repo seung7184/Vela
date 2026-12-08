@@ -1,0 +1,4 @@
+asset_type,ticker,name,quantity,currency,cost_basis,market_value,role,notes
+ETF,DEMO-EQUITY,Illustrative equity fund,10,EUR,900.00,1000.10,core,Fictional example
+ETF,DEMO-BOND,Illustrative bond fund,4,EUR,390.00,400.15,diversifier,Fictional example
+Cash,DEMO-CASH,Illustrative cash,100,EUR,100.00,100.00,reserve,Fictional example

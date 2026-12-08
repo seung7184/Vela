@@ -1,4 +1,5 @@
 from decimal import Decimal
+from pathlib import Path
 
 import pytest
 
@@ -55,3 +56,12 @@ def test_load_watchlist_rejects_invalid_weight(tmp_path):
 
     with pytest.raises(ValueError, match="between 0 and 1"):
         load_watchlist(path)
+
+
+def test_synthetic_portfolio_example_reconciles():
+    path = Path(__file__).resolve().parents[1] / "examples" / "synthetic_portfolio.csv"
+    positions = load_portfolio(path)
+
+    assert len(positions) == 3
+    assert {position.currency for position in positions} == {"EUR"}
+    assert portfolio_total_market_value(positions) == Decimal("1500.25")
